@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Modern Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .calculator {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      padding: 20px;
+      width: 300px;
+    }
+    .display {
+      background: #f4f4f4;
+      border-radius: 8px;
+      padding: 15px;
+      font-size: 1.5em;
+      text-align: right;
+      margin-bottom: 15px;
+      overflow-x: auto;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      padding: 15px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 8px;
+      background: #e0e0e0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #d0d0d0;
+    }
+    .operator {
+      background: #9face6;
+      color: #fff;
+    }
+    .operator:hover {
+      background: #7d8cc4;
+    }
+    .equal {
+      grid-column: span 2;
+      background: #74ebd5;
+      color: #fff;
+    }
+    .equal:hover {
+      background: #5ac9b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="append('/')">÷</button>
+      <button onclick="append('*')">×</button>
+      <button onclick="append('-')">−</button>
+
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('+')">+</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('.')">.</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="backspace()">⌫</button>
+
+      <button onclick="append('0')">0</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let expression = "";
+
+    function append(value) {
+      if (expression === "0") expression = "";
+      expression += value;
+      document.getElementById("display").innerText = expression;
+    }
+
+    function clearDisplay() {
+      expression = "";
+      document.getElementById("display").innerText = "0";
+    }
+
+    function backspace() {
+      expression = expression.slice(0, -1);
+      document.getElementById("display").innerText = expression || "0";
+    }
+
+    function calculate() {
+      try {
+        expression = eval(expression).toString();
+        document.getElementById("display").innerText = expression;
+      } catch {
+        document.getElementById("display").innerText = "Error";
+        expression = "";
+      }
+    }
+  </script>
+</body>
+</html>
